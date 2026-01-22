@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>House Price Oracle | Modern Valuation</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <span class="hero-badge">AI-Powered Valuation</span>
+        <h1 class="hero-title">House Price Oracle</h1>
+        <p class="hero-subtitle">
+          Experience the future of real estate appraisal with our advanced
+          regression model based on the Ames Housing Dataset.
+        </p>
+      </header>
+
+      <main class="main-card">
+        <div class="card-header">
+          <h2 class="card-title">Property Details</h2>
+          <p class="card-subtitle">
+            Provide the following characteristics to calculate the estimated
+            market value.
+          </p>
+        </div>
+
+        <form id="predictionForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="OverallQual"
+                >Overall Quality <span class="hint">1 to 10</span></label
+              >
+              <input
+                type="number"
+                id="OverallQual"
+                name="OverallQual"
+                min="1"
+                max="10"
+                step="1"
+                placeholder="e.g. 7"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="GrLivArea"
+                >Living Area <span class="hint">Sq. Ft</span></label
+              >
+              <input
+                type="number"
+                id="GrLivArea"
+                name="GrLivArea"
+                placeholder="e.g. 1500"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="TotalBsmtSF"
+                >Basement Area <span class="hint">Sq. Ft</span></label
+              >
+              <input
+                type="number"
+                id="TotalBsmtSF"
+                name="TotalBsmtSF"
+                placeholder="e.g. 800"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="GarageCars"
+                >Garage Capacity <span class="hint">Number of Cars</span></label
+              >
+              <input
+                type="number"
+                id="GarageCars"
+                name="GarageCars"
+                min="0"
+                max="5"
+                step="1"
+                placeholder="e.g. 2"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="FullBath"
+                >Full Bathrooms <span class="hint">Count</span></label
+              >
+              <input
+                type="number"
+                id="FullBath"
+                name="FullBath"
+                min="0"
+                max="5"
+                step="1"
+                placeholder="e.g. 2"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="YearBuilt"
+                >Year Built <span class="hint">YYYY</span></label
+              >
+              <input
+                type="number"
+                id="YearBuilt"
+                name="YearBuilt"
+                min="1800"
+                max="2025"
+                step="1"
+                placeholder="e.g. 2010"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-predict" id="submitBtn">
+            <span id="btnText">Calculate Valuation</span>
+          </button>
+        </form>
+
+        <div class="result-container" id="resultContainer">
+          <p class="result-label">Estimated Market Value</p>
+          <h3 class="result-price" id="predictedPrice">0.00</h3>
+          <p class="result-note">
+            This estimate is powered by a Support Vector Machine (SVR) model
+            with 85%+ accuracy.
+          </p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p><strong>House Price Prediction Project</strong></p>
+        <p>Developed by SOMADE TOLUWANI (22CH032062)</p>
+        <p>CSC415 - Holiday Assignment Project 3</p>
+      </footer>
+    </div>
+
+    <script>
+      document
+        .getElementById("predictionForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const btn = document.getElementById("submitBtn");
+          const btnText = document.getElementById("btnText");
+          const resultDiv = document.getElementById("resultContainer");
+          const priceDisplay = document.getElementById("predictedPrice");
+
+          // Animation/Loading state
+          btn.disabled = true;
+          btnText.textContent = "Analyzing Market Data...";
+          resultDiv.classList.remove("show");
+
+          try {
+            const formData = new FormData(e.target);
+            const response = await fetch("/predict", {
+              method: "POST",
+              body: formData,
+            });
+
+            const result = await response.json();
+
+            if (result.status === "success") {
+              // Slight delay for effect
+              setTimeout(() => {
+                priceDisplay.textContent = result.prediction;
+                resultDiv.classList.add("show");
+                btn.disabled = false;
+                btnText.textContent = "Calculate Valuation";
+
+                // Scroll to result
+                resultDiv.scrollIntoView({
+                  behavior: "smooth",
+                  block: "nearest",
+                });
+              }, 600);
+            } else {
+              alert("Error: " + result.message);
+              btn.disabled = false;
+              btnText.textContent = "Calculate Valuation";
+            }
+          } catch (error) {
+            alert("Connection error. Please try again.");
+            btn.disabled = false;
+            btnText.textContent = "Calculate Valuation";
+          }
+        });
+    </script>
+  </body>
+</html>

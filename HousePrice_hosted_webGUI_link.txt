@@ -1,0 +1,31 @@
+============================================================
+HOUSE PRICE PREDICTION SYSTEM - PROJECT SUBMISSION
+============================================================
+
+Student Information:
+--------------------
+Name: BOLUWATIFE GRACE OJIKUTU
+Matric Number: 22CD032175
+Course: CSC415 - Alpha Semester
+
+Project Details:
+----------------
+Project Type: House Price Prediction (Ames Housing Dataset)
+Algorithm Used: Support Vector Machine (SVR)
+Model Persistence Method: Joblib (.pkl)
+Input Features: 
+  1. OverallQual (Overall Quality)
+  2. GrLivArea (Above Grade Living Area)
+  3. TotalBsmtSF (Total Basement Square Footage)
+  4. GarageCars (Garage Capacity in Cars)
+  5. FullBath (Full Bathrooms)
+  6. YearBuilt (Construction Year)
+
+Deployment Information:
+-----------------------
+Live URL: https://housepricepredictionsystem-vcve.onrender.com
+GitHub Repository: https://github.com/Adesmith001/HousePricePredictionSystem
+
+============================================================
+Submitted on: 2026-01-20
+============================================================
